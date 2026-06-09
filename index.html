@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratyush — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070710;
+    --panel:rgba(255,255,255,0.045);
+    --border:rgba(255,255,255,0.10);
+    --text:#eef0f8;
+    --muted:#8b90ad;
+    --accent:#6c8cff;
+    --accent2:#c06bff;
+    --line:170,185,255;
+  }
+  body.light{
+    --bg:#f4f5fb;
+    --panel:rgba(20,24,60,0.04);
+    --border:rgba(20,24,60,0.12);
+    --text:#14162a;
+    --muted:#5b607d;
+    --accent:#4f6bff;
+    --accent2:#9b4dff;
+    --line:90,110,220;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s;
+  }
+  #bg{position:fixed;inset:0;z-index:0;cursor:crosshair;}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 1.5rem;pointer-events:none;}
+  .wrap a,.wrap button,.wrap .chip,.wrap .card{pointer-events:auto;}
+
+  /* nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:5;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.1rem 1.8rem;backdrop-filter:blur(12px);
+    background:color-mix(in srgb,var(--bg) 55%,transparent);
+    border-bottom:1px solid var(--border);
+  }
+  nav .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.5px;}
+  nav .brand span{color:var(--accent);}
+  nav .right{display:flex;align-items:center;}
+  nav .links a{color:var(--muted);text-decoration:none;margin-left:1.4rem;font-size:.88rem;transition:color .2s;}
+  nav .links a:hover{color:var(--text);}
+  .toggle{
+    margin-left:1.4rem;width:36px;height:36px;border-radius:50%;
+    background:var(--panel);border:1px solid var(--border);color:var(--text);
+    cursor:pointer;font-size:1rem;line-height:1;transition:transform .15s;
+  }
+  .toggle:active{transform:scale(.88);}
+
+  /* hero */
+  header.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 0 4rem;}
+  .eyebrow{font-family:'Space Grotesk';font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;}
+  h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.6rem,8vw,5.5rem);line-height:1.02;letter-spacing:-1px;margin-bottom:1.2rem;}
+  h1 .grad{background:linear-gradient(110deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--muted);max-width:34rem;}
+  .cta-row{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap;align-items:center;}
+  .btn{font-family:'Space Grotesk';font-weight:600;font-size:.92rem;padding:.8rem 1.5rem;border-radius:10px;text-decoration:none;cursor:pointer;border:1px solid var(--border);transition:transform .15s,background .2s;}
+  .btn.primary{background:var(--accent);color:#070710;border-color:transparent;}
+  .btn.primary:hover{transform:translateY(-2px);}
+  .btn.ghost{color:var(--text);background:var(--panel);}
+  .btn.ghost:hover{transform:translateY(-2px);border-color:var(--accent);}
+
+  .hint{margin-top:2.5rem;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+  .pops{font-family:'Space Grotesk';color:var(--text);}
+  .pops b{color:var(--accent);font-size:1.05rem;}
+
+  /* mode switch */
+  .modes{display:inline-flex;gap:.3rem;background:var(--panel);border:1px solid var(--border);padding:.25rem;border-radius:10px;}
+  .modes button{background:transparent;border:none;color:var(--muted);padding:.35rem .7rem;border-radius:7px;font-size:.78rem;cursor:pointer;font-family:'Space Grotesk';transition:all .2s;}
+  .modes button:hover{color:var(--text);}
+  .modes button.active{background:var(--accent);color:#070710;font-weight:600;}
+
+  section{padding:5rem 0;}
+  .label{font-family:'Space Grotesk';font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;}
+  .label::before{content:'';width:28px;height:1px;background:var(--accent);}
+  h2{font-family:'Space Grotesk';font-weight:600;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.2rem;letter-spacing:-.5px;}
+  .about p{color:var(--muted);max-width:46rem;font-size:1.05rem;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem;}
+  .chip{font-family:'Space Grotesk';font-size:.85rem;padding:.45rem .9rem;border-radius:8px;background:var(--panel);border:1px solid var(--border);color:var(--text);transition:transform .15s,border-color .2s;cursor:default;}
+  .chip:hover{transform:translateY(-3px);border-color:var(--accent);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 16px 40px rgba(108,140,255,.18);}
+  .card .tag{font-family:'Space Grotesk';font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);}
+  .card h3{font-family:'Space Grotesk';font-weight:600;font-size:1.2rem;margin:.6rem 0;}
+  .card p{color:var(--muted);font-size:.92rem;}
+  .card .stack{margin-top:1rem;font-size:.78rem;color:var(--muted);font-family:'Space Grotesk';}
+
+  .contact{text-align:center;padding-bottom:7rem;}
+  .contact .label{justify-content:center;}
+  .contact h2{margin-bottom:.6rem;}
+  .contact p{color:var(--muted);margin-bottom:2rem;}
+  .social{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .social a{font-family:'Space Grotesk';font-size:.9rem;color:var(--text);text-decoration:none;padding:.7rem 1.3rem;border:1px solid var(--border);border-radius:10px;background:var(--panel);transition:transform .15s,border-color .2s;}
+  .social a:hover{transform:translateY(-3px);border-color:var(--accent);}
+
+  footer{position:relative;z-index:1;text-align:center;padding:2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);}
+
+  .confetti{position:fixed;top:-12px;width:10px;height:10px;pointer-events:none;z-index:9999;border-radius:2px;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(106vh) rotate(720deg);opacity:.2;}}
+  .toast{position:fixed;bottom:1.6rem;left:50%;transform:translateX(-50%) translateY(90px);background:var(--accent);color:#070710;padding:.75rem 1.3rem;border-radius:10px;font-size:.9rem;font-family:'Space Grotesk';font-weight:600;opacity:0;transition:transform .3s,opacity .3s;z-index:9998;}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  @media (max-width:640px){nav .links a{margin-left:.9rem;font-size:.82rem;}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="brand">Pratyush<span>.</span></div>
+  <div class="right">
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="toggle" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero" id="top">
+    <div class="eyebrow">Product &amp; Software Engineer</div>
+    <h1>Hi, I'm <span class="grad">Pratyush</span>.<br>I build software that ships.</h1>
+    <p class="lead">Full-stack and data engineer working on financial platforms — turning messy requirements into clean products people actually use.</p>
+    <div class="cta-row">
+      <a href="#work" class="btn primary">View my work</a>
+      <button class="btn ghost" id="celebrate">🎉 Celebrate</button>
+    </div>
+    <div class="hint">
+      <span class="pops">✦ Pops: <b id="score">0</b></span>
+      <span>· click or drag anywhere to play with the particles</span>
+      <span class="modes" id="modes">
+        <button data-mode="rainbow" class="active">Rainbow</button>
+        <button data-mode="fire">Fire</button>
+        <button data-mode="ocean">Ocean</button>
+      </span>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="label">About</div>
+    <h2>A bit about me</h2>
+    <p>I work across frontend, backend, and data modeling — currently building accounts-receivable and cash-application tools that handle real financial workflows. I like clear specs, fast iteration, and software that does exactly what it says. When something's complex, I make it simple; when it's slow, I make it ship.</p>
+  </section>
+
+  <section id="skills">
+    <div class="label">Skills</div>
+    <h2>Tools I work with</h2>
+    <div class="chips">
+      <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Node.js</span>
+      <span class="chip">React</span><span class="chip">Express</span><span class="chip">PostgreSQL</span>
+      <span class="chip">Supabase</span><span class="chip">Data Modeling</span><span class="chip">REST APIs</span><span class="chip">Vercel</span>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="label">Selected Work</div>
+    <h2>Things I've built</h2>
+    <div class="grid">
+      <div class="card" data-msg="AR & Cash App — built for real financial workflows 💸">
+        <div class="tag">Platform</div>
+        <h3>AR &amp; Cash Application</h3>
+        <p>Dashboards and tooling for accounts receivable — aging analysis, customer 360, payment matching and reconciliation.</p>
+        <div class="stack">React · Node · Postgres</div>
+      </div>
+      <div class="card" data-msg="Knowledge Hub — shipped on Vercel 🚀">
+        <div class="tag">Web App</div>
+        <h3>Knowledge Hub</h3>
+        <p>An Express app for storing and serving article content, deployed on Vercel with a Postgres-backed data layer.</p>
+        <div class="stack">Express · Supabase · Vercel</div>
+      </div>
+      <div class="card" data-msg="Doc pipeline — structured data in, polished docs out 📄">
+        <div class="tag">Tooling</div>
+        <h3>Doc &amp; Report Pipeline</h3>
+        <p>Automated generation of polished spec documents and reports from structured data.</p>
+        <div class="stack">Node · docx · PDF</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="label">Contact</div>
+    <h2>Let's build something</h2>
+    <p>Open to interesting problems and good collaborators.</p>
+    <div class="social">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</div>
+
+<footer>&copy; 2026 Pratyush — Built with particles ✦</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');
+let W,H;function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+resize();addEventListener('resize',resize);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- palettes (from playground) ----
+let hueT=0,mode='rainbow';
+const palettes={
+  rainbow:t=>`hsl(${(t*60)%360},90%,62%)`,
+  fire:()=>`hsl(${18+Math.random()*30},100%,${52+Math.random()*18}%)`,
+  ocean:()=>`hsl(${180+Math.random()*60},80%,${56+Math.random()*14}%)`
+};
+
+// ---- ambient connected particles (from portfolio) ----
+const mouse={x:-999,y:-999,down:false,active:false};
+const N=reduce?40:90,pts=[];
+for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:1+Math.random()*1.7});
+
+// ---- burst particles (from playground) ----
+const bursts=[];
+let score=0;const scoreEl=document.getElementById('score');
+function burst(x,y){
+  const n=22+Math.floor(Math.random()*12);
+  for(let i=0;i<n;i++){
+    const a=(Math.PI*2*i)/n+Math.random()*.3,sp=2+Math.random()*5.5;
+    bursts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2+Math.random()*3.5,life:1,color:palettes[mode](hueT+i*.1)});
+  }
+  score++;scoreEl.textContent=score;
+  scoreEl.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:200});
+}
+
+canvas.addEventListener('pointerdown',e=>{mouse.down=true;burst(e.clientX,e.clientY);});
+addEventListener('pointerup',()=>mouse.down=false);
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true;if(mouse.down)burst(e.clientX,e.clientY);});
+addEventListener('pointerleave',()=>{mouse.active=false;mouse.x=-999;mouse.y=-999;});
+
+document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelector('#modes .active').classList.remove('active');
+  b.classList.add('active');mode=b.dataset.mode;
+}));
+
+// ---- confetti + toast (from dummy) ----
+const toast=document.getElementById('toast');let tT;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('show'),2000);}
+const cc=['#6c8cff','#c06bff','#ff5d8f','#ffd23f','#3ddc97'];
+function confetti(){for(let i=0;i<90;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cc[i%cc.length];c.style.animationDuration=(1.5+Math.random()*1.5)+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3400);}}
+document.getElementById('celebrate').addEventListener('click',()=>{confetti();showToast('Woohoo! 🥳');});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>showToast(c.dataset.msg)));
+
+// ---- theme toggle (from dummy) ----
+const tg=document.getElementById('themeToggle');
+tg.addEventListener('click',()=>{const l=document.body.classList.toggle('light');tg.textContent=l?'☀️':'🌙';});
+
+// ---- render loop ----
+function loop(){
+  hueT+=.05;
+  ctx.clearRect(0,0,W,H);
+  if(mouse.x>0){const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,260);g.addColorStop(0,'rgba(108,140,255,.10)');g.addColorStop(1,'rgba(108,140,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+
+  for(const p of pts){
+    if(mouse.active){const dx=mouse.x-p.x,dy=mouse.y-p.y,d2=dx*dx+dy*dy;if(d2<40000){const f=18/(d2+200);p.vx+=dx*f;p.vy+=dy*f;}}
+    p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  }
+  const lineRGB=getComputedStyle(document.body).getPropertyValue('--line').trim();
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+    if(d<120){ctx.strokeStyle=`rgba(${lineRGB},${.12*(1-d/120)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  }
+  for(const p of pts){ctx.fillStyle=`rgba(${lineRGB},.7)`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+
+  ctx.globalCompositeOperation='lighter';
+  for(let i=bursts.length-1;i>=0;i--){
+    const p=bursts[i];p.vy+=.08;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.life-=.018;
+    if(p.life<=0){bursts.splice(i,1);continue;}
+    ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
